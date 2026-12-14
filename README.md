@@ -1,8 +1,8 @@
 # KMOManager · C# and WPF
 
-I built this desktop application during my VDAB .NET developer training in 2022. It follows the work of a small clothing shop, from registering a shirt in the inventory to selling it and printing an invoice. *KMO* is the Dutch abbreviation for a small or medium-sized business.
+I built this desktop application during my VDAB .NET developer training in 2022. It helps a small business manage inventory, record customer orders and generate invoices. *KMO* is the Dutch abbreviation for a small or medium-sized business.
 
-Four years later, I returned to the same shop in my second year of Applied Computer Science at HOGENT. The [Java project](https://github.com/tommiec/KMOManager-Java) is private during assessment.
+Four years later, I revisited the inventory workflow in my second year of Applied Computer Science at HOGENT. I chose clothing and accessories for the [Java project](https://github.com/tommiec/KMOManager-Java), which is private during assessment.
 
 ## Follow a sale through the code
 
