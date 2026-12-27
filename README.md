@@ -10,7 +10,19 @@ Four years later, I revisited the inventory workflow in my second year of Applie
 2. Sales staff select a customer and products. [Order Management](KMOManager/OrderManagement.xaml.cs) records order details, updates stock and calculates the invoice with 21% VAT. It can also export the invoice to PDF.
 3. [Data Overview](KMOManager/DataOverview.xaml.cs) groups sales by product to show which items sold most and least often.
 
-The [product model](KMOManager/Product.cs) stores the stock count. The order screen handles changes to it. In the Java version I moved the stock rules into the product itself so I could test cases such as selling the last shirt without opening a window or connecting to SQL Server.
+## What I do differently now
+
+This code shows where I started, so I have left its design as it was. The [Java project](https://github.com/tommiec/KMOManager-Java) revisits part of the same problem.
+
+| In this 2022 application | In the Java version |
+| --- | --- |
+| [Order Management](KMOManager/OrderManagement.xaml.cs) subtracts one from the stock without checking what is left | The product refuses a change that would make its stock negative |
+| Each screen opens its own [database context](KMOManager/Context.cs) | A generic DAO separates the domain from the database |
+| One [Product](KMOManager/Product.cs) class covers every item | Clothing and accessories extend an abstract product |
+| Prices use `double` | Prices use `BigDecimal` |
+| No automated tests | JUnit and Mockito tests run without a database |
+
+This application remains the more complete of the two. It has a graphical interface, customers, orders and PDF invoices, while the Java project focuses on inventory and is still in progress.
 
 ## Run the historical version
 
