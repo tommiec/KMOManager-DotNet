@@ -1,28 +1,26 @@
 # KMOManager · C# and WPF
 
-I built this desktop application during my VDAB .NET developer training in 2022. It helps a small business manage inventory, record customer orders and generate invoices. *KMO* is the Dutch abbreviation for a small or medium-sized business.
+**2022 · VDAB · .NET** → [2026 · HOGENT · Java](https://github.com/tommiec/KMOManager-Java)
 
-Four years later, I revisited the inventory workflow in my second year of Applied Computer Science at HOGENT. I chose clothing and accessories for the [Java project](https://github.com/tommiec/KMOManager-Java), which is private during assessment.
+During my VDAB .NET developer training, I built a Windows application that takes a small business from entering stock to issuing a PDF invoice. *KMO* is the Dutch abbreviation for a small or medium-sized business.
 
-## Follow a sale through the code
+Four years later, in my second year of Applied Computer Science at HOGENT, I revisited one part of that workflow in Java. I chose inventory because a single question reveals a lot about the design of both applications. **What stops a shop from selling an item that is already out of stock?**
+
+## How my approach changed
+
+The [Java repository](https://github.com/tommiec/KMOManager-Java) is private during assessment. Here are the key decisions you can trace back to this version.
+
+1. **Protect stock wherever it changes.** In [UpdateStock](KMOManager/OrderManagement.xaml.cs#L109-L116), the order screen subtracts one even when stock is zero. In Java, every stock adjustment goes through the product. It accepts a reduction from five to zero and rejects a reduction from five to minus one.
+2. **Test what happens after a failure.** This version has no automated test suite. In Java, a JUnit test checks that an invalid adjustment throws an exception and that all five items are still available. That second check catches a bug where the application reports an error after changing the quantity.
+3. **Separate business logic from database access.** The WPF screens create their own [Entity Framework contexts](KMOManager/Context.cs). In Java, the inventory manager receives a data access interface through its constructor. I can run the same report against MySQL or against sample data supplied by Mockito.
+4. **Define what a report counts.** [Data Overview](KMOManager/DataOverview.xaml.cs) uses LINQ to group sales by product. The Java report groups stock by category. Its tests check that two shirt sizes with 10 and 15 units produce one total of 25, and that an out-of-stock category still appears.
+5. **Choose types that express business rules.** The original [Product](KMOManager/Product.cs) uses a single model and a `double` price. In Java, clothing requires a size, accessories require a type, and stock values use decimal arithmetic with `BigDecimal`.
+
+## Follow a sale through the original application
 
 1. A warehouse employee enters a product's brand, size, colour, category, price and stock in [Product Management](KMOManager/ProductManagement.xaml.cs).
 2. Sales staff select a customer and products. [Order Management](KMOManager/OrderManagement.xaml.cs) records order details, updates stock and calculates the invoice with 21% VAT. It can also export the invoice to PDF.
 3. [Data Overview](KMOManager/DataOverview.xaml.cs) groups sales by product to show which items sold most and least often.
-
-## What I do differently now
-
-This code shows where I started, so I have left its design as it was. The [Java project](https://github.com/tommiec/KMOManager-Java) revisits part of the same problem.
-
-| In this 2022 application | In the Java version |
-| --- | --- |
-| [Order Management](KMOManager/OrderManagement.xaml.cs) subtracts one from the stock without checking what is left | The product refuses a change that would make its stock negative |
-| Each screen opens its own [database context](KMOManager/Context.cs) | A generic DAO separates the domain from the database |
-| One [Product](KMOManager/Product.cs) class covers every item | Clothing and accessories extend an abstract product |
-| Prices use `double` | Prices use `BigDecimal` |
-| No automated tests | JUnit and Mockito tests run without a database |
-
-The two projects have different goals. This one is a complete desktop application with customers, orders and PDF invoices. The Java project is a technical showcase of what I have learned since. It does not rebuild the whole application. It takes the inventory part and works it out with care, from tested business rules to a separate persistence layer.
 
 ## Run the historical version
 
