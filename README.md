@@ -4,15 +4,17 @@
 
 I built this Windows application during my VDAB .NET training in 2022. It helps a small business manage stock, process orders and issue PDF invoices. *KMO* is the Dutch abbreviation for a small or medium-sized business.
 
-Four years later, I revisited inventory management in my second year of Applied Computer Science at HOGENT. The [Java project](https://github.com/tommiec/KMOManager-Java) is a technical showcase, not a rebuild of this application. I chose a smaller scope, clothing and accessories, to work it out with care. It remains private during assessment.
+Four years later, I revisited inventory management at HOGENT. I narrowed the scope to clothing and accessories to focus on software design and testing. The [Java project](https://github.com/tommiec/KMOManager-Java) remains private during assessment.
 
 ## How my approach changed
 
-1. **Stock validation.** In [UpdateStock](KMOManager/OrderManagement.xaml.cs#L109-L116), the order screen subtracts one even when an item is sold out. In Java, the product checks each adjustment. Stock can reach zero but cannot go below it.
-2. **Automated tests.** The original application has no automated tests. In Java, I test what happens when someone requests six shirts and only five are available. JUnit checks that the request fails and all five shirts remain in stock.
-3. **Database access.** The WPF screens create their own [Entity Framework contexts](KMOManager/Context.cs). In Java, the inventory manager receives a data access interface through its constructor. This lets me test reports with sample data supplied by Mockito.
-4. **Reporting.** The original LINQ queries group sales by product. The Java report groups stock by category. Two shirt sizes with 10 and 15 units contribute 25 shirts to the same total.
-5. **Product types and prices.** One [Product](KMOManager/Product.cs) class covers every item in this version. In Java, clothing requires a size and accessories require a type. I also switched from `double` to `BigDecimal` for prices.
+1. **Separation of concerns.** The WPF screens handle input, business rules and database updates. In Java, I can change the console without rewriting stock calculations.
+2. **Domain modelling.** One [product class](KMOManager/Product.cs) covers every item here. In Java, clothing and accessories share stock rules, but each requires its own details, such as a size or an accessory type.
+3. **Business rules.** The [order screen](KMOManager/OrderManagement.xaml.cs#L109-L116) subtracts one even when an item is sold out. In Java, the product rejects any change that would make stock negative.
+4. **Automated testing.** The original project has no automated tests. A Java test checks that requesting six shirts when only five are available leaves all five in stock.
+5. **Database access.** Each WPF screen creates its own [database context](KMOManager/Context.cs). In Java, products and categories use the same operations to read and save data.
+6. **Reporting.** Here, LINQ groups sales by product. In Java, Streams add up stock across sizes so the shop can see how many shirts remain.
+7. **Monetary precision.** I used `double` for prices here. In Java, `BigDecimal` keeps calculations in decimal form, down to the cent.
 
 ## Follow a sale
 
