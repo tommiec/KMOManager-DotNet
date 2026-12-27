@@ -4,7 +4,7 @@
 
 I built this Windows application during my VDAB .NET training in 2022. It helps a small business manage stock, process orders and issue PDF invoices. *KMO* is the Dutch abbreviation for a small or medium-sized business.
 
-Four years later, I revisited inventory management in my second year of Applied Computer Science at HOGENT. The [Java project](https://github.com/tommiec/KMOManager-Java) focuses on clothing and accessories. It remains private during assessment.
+Four years later, I revisited inventory management in my second year of Applied Computer Science at HOGENT. The [Java project](https://github.com/tommiec/KMOManager-Java) is a technical showcase, not a rebuild of this application. I chose a smaller scope, clothing and accessories, to work it out with care. It remains private during assessment.
 
 ## How my approach changed
 
