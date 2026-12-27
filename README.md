@@ -22,7 +22,7 @@ This code shows where I started, so I have left its design as it was. The [Java 
 | Prices use `double` | Prices use `BigDecimal` |
 | No automated tests | JUnit and Mockito tests run without a database |
 
-This application remains the more complete of the two. It has a graphical interface, customers, orders and PDF invoices, while the Java project focuses on inventory and is still in progress.
+The two projects have different goals. This one is a complete desktop application with customers, orders and PDF invoices. The Java project is a technical showcase of what I have learned since. It does not rebuild the whole application. It takes the inventory part and works it out with care, from tested business rules to a separate persistence layer.
 
 ## Run the historical version
 
